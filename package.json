@@ -1,0 +1,24 @@
+{
+  "name": "cf-data-transfer-monitor",
+  "version": "1.0.0",
+  "description": "A Cloudflare Worker that monitors your zone's monthly bandwidth and request usage via the Cloudflare GraphQL Analytics API, and fires multi-stage alerts before overage charges occur.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cf-jy/cf-data-transfer-monitor.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/cf-jy/cf-data-transfer-monitor/issues"
+  },
+  "homepage": "https://github.com/cf-jy/cf-data-transfer-monitor#readme",
+  "dependencies": {
+    "mimetext": "^3.0.28"
+  }
+}

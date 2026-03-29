@@ -7,6 +7,9 @@
  *                 (requires the `send_email` binding in wrangler.toml)
  */
 
+import { EmailMessage } from "cloudflare:email";
+import { createMimeMessage } from "mimetext/browser";
+
 // ─── Webhook ──────────────────────────────────────────────────────────────────
 
 /**
@@ -73,24 +76,40 @@ function alertColor(alert) {
  * Requires in wrangler.toml:
  *   [[send_email]]
  *   name = "EMAIL_SENDER"
+ *   destination_address = "your@email.com"
  *
  * And env vars:
- *   ALERT_EMAIL_FROM  – verified sender address
- *   ALERT_EMAIL_TO    – recipient address
+ *   ALERT_EMAIL_FROM  – sender address (must be on your Email Routing domain)
+ *   ALERT_EMAIL_TO    – recipient address (must match destination_address)
  *
  * @param {object} env
  * @param {object} payload
  */
 export async function sendEmailAlert(env, payload) {
   const subject = `[Cloudflare Monitor] ${payload.alert} — ${new Date(payload.timestamp).toUTCString()}`;
-  const text    = buildEmailText(payload);
-  const html    = buildEmailHtml(payload);
 
-  const message = new EmailMessage(env.ALERT_EMAIL_FROM, env.ALERT_EMAIL_TO, {
-    subject,
-    text,
-    html,
+  const msg = createMimeMessage();
+  msg.setSender({ name: "Cloudflare Monitor", addr: env.ALERT_EMAIL_FROM });
+  msg.setRecipient(env.ALERT_EMAIL_TO);
+  msg.setSubject(subject);
+
+  // Plain text body
+  msg.addMessage({
+    contentType: 'text/plain',
+    data: buildEmailText(payload),
   });
+
+  // HTML body
+  msg.addMessage({
+    contentType: 'text/html',
+    data: buildEmailHtml(payload),
+  });
+
+  const message = new EmailMessage(
+    env.ALERT_EMAIL_FROM,
+    env.ALERT_EMAIL_TO,
+    msg.asRaw()
+  );
 
   await env.EMAIL_SENDER.send(message);
 }
