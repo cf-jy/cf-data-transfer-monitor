@@ -1,0 +1,31 @@
+name       = "cf-data-transfer-monitor"
+main       = "src/index.js"
+compatibility_date = "2024-09-23"
+
+# ─── Cron Trigger ─────────────────────────────────────────────────────────────
+# Runs every day at midnight UTC.
+# Change to e.g. "0 */6 * * *" to run every 6 hours.
+[triggers]
+crons = ["0 0 * * *"]
+
+# ─── Environment variables ────────────────────────────────────────────────────
+# Do NOT put real secrets here. Use `wrangler secret put <KEY>` instead.
+# These are non-sensitive defaults shown for reference only.
+[vars]
+MONTHLY_BW_CAP_GB  = "1000"   # monthly bandwidth cap in GB  (e.g. 1000 = 1 TB)
+MONTHLY_REQ_CAP    = "10000000" # monthly request cap         (e.g. 10 000 000)
+
+# ─── Email binding (optional) ─────────────────────────────────────────────────
+# Uncomment if you want to send alert emails via Cloudflare Email Workers.
+# You must first verify the sender address in the Cloudflare dashboard under
+# Email Routing → Email Workers.
+#
+# [[send_email]]
+# name = "EMAIL_SENDER"
+
+# ─── Secrets (set via CLI — never commit these) ───────────────────────────────
+# wrangler secret put CF_API_TOKEN
+# wrangler secret put CF_ZONE_ID
+# wrangler secret put WEBHOOK_URL         (optional)
+# wrangler secret put ALERT_EMAIL_FROM    (optional, requires send_email binding)
+# wrangler secret put ALERT_EMAIL_TO      (optional, requires send_email binding)

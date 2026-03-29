@@ -1,0 +1,22 @@
+# Secrets — never commit
+.env
+.dev.vars
+
+# Wrangler output
+.wrangler/
+dist/
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# macOS
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
